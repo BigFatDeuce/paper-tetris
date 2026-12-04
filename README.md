@@ -112,7 +112,7 @@ The game is a [Godot 4.7](https://godotengine.org/) project (GDScript, *Compatib
 
 The GIF above and the 45-second trailer are recorded in-engine with Godot's Movie Maker: `sh tools/record_trailer.sh <footage dir>` films every shot (a small showcase bot plays), renders the captions with the game's own paper windows and cuts everything with ffmpeg ([`tools/make_trailer.py`](tools/make_trailer.py)).
 
-The ready-to-use game assets are in `game/assets/`. The Python scripts in [`tools/`](tools/) rebuild them (sprites, fonts, music, sound effects, the 3D-rendered stages and the icon) from the original ripped sheets, soundtrack and models. Those raw rips aren't part of this repository.
+The ready-to-use game assets are in `game/assets/`. The Python scripts in [`tools/`](tools/) rebuild them (sprites, fonts, music, sound effects and the 3D-rendered stages) from the original ripped sheets, soundtrack and models. Those raw rips aren't part of this repository.
 
 ```
 game/               Godot project
