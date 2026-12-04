@@ -30,6 +30,7 @@ const DEFAULTS := {
 	"last_stage": "auto",
 	"practice_gravity": true,
 	"practice_level_up": false,
+	"online_scores": true,   # send finished runs to the online leaderboards
 	"sfx_overrides": {},
 	"bindings": {},
 }

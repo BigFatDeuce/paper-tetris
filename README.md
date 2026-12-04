@@ -41,6 +41,8 @@
 
 - **Strict modern Tetris:** SRS rotation with wall kicks, 7-bag randomizer, hold, ghost piece, up to 5 next pieces, lock delay with move reset, T-Spins (and minis), Back-to-Back, combos, Perfect Clears, adjustable DAS / ARR / soft drop speed.
 - **5 modes:** Marathon (150 lines, 15 levels), Sprint 40 Lines, Ultra (3 minutes), Endless and Practice. Top-10 records are kept on your device.
+- **Online rankings:** the 10 best players of Marathon, Sprint, Ultra and Endless, and your own best and rank, right from the menu. Pick a name with the on-screen keyboard (or type it); sending your runs can be turned off.
+- **Update notice:** the downloaded game tells you on the main menu when a new version is out.
 - **9 Paper Mario stages:** Shy Guy's Toy Box, Pleasant Path, Flower Fields, Dry Dry Desert, Jade Jungle, Mt. Lavalava, Shiver Mountain, Shooting Star Summit and Bowser's Castle, where Bowser himself watches you play (and hates your Tetrises). In Marathon and Endless you travel from stage to stage as you level up, and Bowser's Castle is the last stop, from level 15 on.
 - **Pieces with Mario's partners:** each piece is a paper tile with Sushie, Parakarry, Watt, Kooper, Lakilester, Bombette or Goombario, straight from the original sprites.
 - **The Shy Guy troupe:** red, blue, green, pink, yellow and Anti Guys, with rare guest appearances from Groove Guy, Sky Guy, Spy Guy, Stilt Guy, Pyro Guy, Spear Guy, Traffic Guy and General Guy's parade.
@@ -109,6 +111,14 @@ The game is a [Godot 4.7](https://godotengine.org/) project (GDScript, *Compatib
    sh tools/export_all.sh            # or: web windows linux macos android
    ```
    The APK is signed with the key given in `GODOT_ANDROID_KEYSTORE_RELEASE_PATH` / `_USER` / `_PASSWORD`, and falls back to Godot's debug keystore.
+5. The online rankings run on a small [Cloudflare Worker](server/) with a D1 database:
+   ```sh
+   cd server && npm install
+   npm test                                    # validation rules
+   npx wrangler d1 execute paper-tetris-scores --local --file schema.sql
+   npx wrangler dev --local                    # then run the game with PAPER_TETRIS_API=http://127.0.0.1:8787
+   ```
+   To host your own: `npx wrangler d1 create paper-tetris-scores`, put its id in `wrangler.toml`, apply `schema.sql` with `--remote`, `npx wrangler deploy`, and set `API` in `game/src/autoload/online.gd`.
 
 The GIF above and the 45-second trailer are recorded in-engine with Godot's Movie Maker: `sh tools/record_trailer.sh <footage dir>` films every shot (a small showcase bot plays), renders the captions with the game's own paper windows and cuts everything with ffmpeg ([`tools/make_trailer.py`](tools/make_trailer.py)).
 
@@ -121,10 +131,11 @@ game/               Godot project
   src/actors/       the decorative Shy Guy troupe and its director
   src/stage/        PM64 dioramas, layered in front of and behind the board
   src/menu/         title, menus, records, options, credits
-  src/autoload/     settings, saves, input, audio, languages, scene router
+  src/autoload/     settings, saves, online rankings, input, audio, languages, scene router
   data/             music, sound effects, characters, translations
   tests/            headless test suite and screenshot harness
 tools/              asset pipelines (Python + a small Godot 3D renderer)
+server/             online rankings (Cloudflare Worker + D1)
 docs/               README images
 ```
 
@@ -160,6 +171,8 @@ If you are a rights holder and want something removed, please [open an issue](ht
 - **Jouer dans le navigateur :** <https://paper-tetris.holy-c.men/> (PC, téléphone et tablette en paysage, avec commandes tactiles).
 - **Télécharger** (Windows, Linux, macOS, Android) : [dernière version](https://github.com/BigFatDeuce/paper-tetris/releases/latest).
 - **5 modes** (Marathon, Sprint 40 lignes, Ultra, Infini, Entraînement), **9 décors**, du coffre à jouets des Maskass jusqu'au château de Bowser, dernière étape du Marathon à partir du niveau 15, la bande originale de Paper Mario (deux thèmes par décor, enchaînés en fondu), des records sauvegardés sur l'appareil.
+- **Classements en ligne** : les 10 meilleurs joueurs de chaque mode (Marathon, Sprint, Ultra, Infini) et ton meilleur score avec ton rang, depuis le menu. Choisis ton pseudo au clavier à l'écran (ou au clavier) ; l'envoi des scores peut être désactivé.
+- **Mises à jour** : le jeu téléchargé indique dans le menu principal quand une nouvelle version est disponible.
 - **Les pièces portent les équipiers de Mario** (Sushie, Kooper volant, Watt, Kooper, Lakilester, Bombette, Goombario), tirés des sprites d'origine.
 - **Français et anglais**, au choix dans *Options → Langue*. Plein écran avec **F11** ou **Select** sur la manette. Les secousses d'écran se règlent (Non / Légères / Fortes) dans *Options → Affichage et effets* ou dans le menu pause.
 - Clavier, souris, manette (A valide, B revient) et écran tactile.

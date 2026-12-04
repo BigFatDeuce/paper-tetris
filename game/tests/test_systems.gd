@@ -50,6 +50,21 @@ func test_records_ordering() -> void:
 	sd.data = old_data
 
 
+func test_online_helpers() -> void:
+	check(Online.is_newer("1.2.0", "1.1.3"), "1.2.0 is newer than 1.1.3")
+	check(Online.is_newer("1.10.0", "1.9.9"), "versions compare as numbers")
+	check(Online.is_newer("2.0", "1.9.9"), "missing parts count as 0")
+	check(not Online.is_newer("1.1.3", "1.1.3"), "same version is not newer")
+	check(not Online.is_newer("1.1.2", "1.1.3"), "older is not newer")
+	check(Online.valid_name("Maskass_42"), "plain name")
+	check(Online.valid_name("Éloïse"), "accents the font draws")
+	check(not Online.valid_name("ab"), "too short")
+	check(not Online.valid_name("abcdefghijklm"), "too long")
+	check(not Online.valid_name("two words"), "no spaces")
+	check(not Online.valid_name("Øyvind"), "letter missing from the font")
+	eq(Online.player.length(), 32, "a player id is made at start")
+
+
 func test_settings_roundtrip() -> void:
 	var s: Node = Settings
 	var old_path: String = s.path

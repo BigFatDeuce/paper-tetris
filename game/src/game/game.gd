@@ -269,6 +269,8 @@ func _show_results(reason: String, cleared: bool) -> void:
 			"tetrises": engine.stats["tetrises"], "start_level": rules.start_level,
 			"cleared": cleared,
 		})
+		Online.submit(mid, {"score": engine.score, "lines": engine.lines, "level": engine.level,
+			"pieces": engine.pieces, "time": engine.time})
 	SaveData.add_lifetime({"lines": engine.lines, "tetrises": engine.stats["tetrises"],
 		"pieces": engine.pieces, "time": engine.time})
 	Audio.play_music("results_clear" if cleared or reason != "topout" else "results_over", 0.6)

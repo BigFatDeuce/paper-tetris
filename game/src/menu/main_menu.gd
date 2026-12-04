@@ -84,9 +84,11 @@ func _ready() -> void:
 		_title_intro()
 	else:
 		_enter_menu(true)
-		if str(params.get("open", "")) == "modes":
+		var pages := {"modes": "modes_page", "online": "online_page", "name": "name_page"}
+		var open := str(params.get("open", ""))
+		if pages.has(open):
 			await get_tree().create_timer(0.25).timeout
-			push(preload("res://src/menu/pages/modes_page.gd").new())
+			push(load("res://src/menu/pages/%s.gd" % pages[open]).new())
 
 
 # ------------------------------------------------------------------ title

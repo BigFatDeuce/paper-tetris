@@ -16,6 +16,15 @@ func _ready() -> void:
 	Settings.path = "user://capture_settings.cfg"
 	Settings.values = Settings.DEFAULTS.duplicate(true)
 	Settings.load_settings()
+	# ...and their runs off the online leaderboards (online=1 to allow, with
+	# PAPER_TETRIS_API pointing at a local `wrangler dev`)
+	Online.path = "user://capture_online.cfg"
+	Online.player = ""
+	Online.load_cfg()
+	if Online.player == "":
+		Online.player = Crypto.new().generate_random_bytes(16).hex_encode()
+		Online.save_cfg()
+	Settings.set_value("online_scores", args.get("online", "0") == "1", false)
 	if args.has("lang"):
 		Settings.set_value("language", args["lang"], false)
 	# trailer recording: the music is laid over afterwards in one piece
