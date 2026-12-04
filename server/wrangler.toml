@@ -1,11 +1,14 @@
 name = "paper-tetris-scores"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
+# served on its own subdomain only (no workers.dev address)
+workers_dev = false
+routes = [{ pattern = "paper-tetris-scores.holy-c.men", custom_domain = true }]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "paper-tetris-scores"
-database_id = "00000000-0000-0000-0000-000000000000"   # set by `wrangler d1 create`
+database_id = "5a0d2e86-ba5a-4acc-81b3-28b39f5b7577"
 
 # 30 score / name posts a minute per address
 [[ratelimits]]

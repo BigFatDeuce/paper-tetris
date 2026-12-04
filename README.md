@@ -118,7 +118,7 @@ The game is a [Godot 4.7](https://godotengine.org/) project (GDScript, *Compatib
    npx wrangler d1 execute paper-tetris-scores --local --file schema.sql
    npx wrangler dev --local                    # then run the game with PAPER_TETRIS_API=http://127.0.0.1:8787
    ```
-   To host your own: `npx wrangler d1 create paper-tetris-scores`, put its id in `wrangler.toml`, apply `schema.sql` with `--remote`, `npx wrangler deploy`, and set `API` in `game/src/autoload/online.gd`.
+   To host your own: `npx wrangler d1 create paper-tetris-scores`, put its id in `wrangler.toml`, apply `schema.sql` with `--remote`, `npx wrangler deploy`, point a domain at the Worker (`routes` in `wrangler.toml`) and set `API` in `game/src/autoload/online.gd`.
 
 The GIF above and the 45-second trailer are recorded in-engine with Godot's Movie Maker: `sh tools/record_trailer.sh <footage dir>` films every shot (a small showcase bot plays), renders the captions with the game's own paper windows and cuts everything with ffmpeg ([`tools/make_trailer.py`](tools/make_trailer.py)).
 

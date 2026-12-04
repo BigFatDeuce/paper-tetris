@@ -8,7 +8,7 @@ extends Node
 
 signal update_available(version: String)
 
-const API := "https://paper-tetris-scores.bigfatdeuce.workers.dev"
+const API := "https://paper-tetris-scores.holy-c.men"
 const RELEASES_API := "https://api.github.com/repos/BigFatDeuce/paper-tetris/releases/latest"
 const RELEASES_PAGE := "https://github.com/BigFatDeuce/paper-tetris/releases/latest"
 const PATH := "user://online.cfg"
