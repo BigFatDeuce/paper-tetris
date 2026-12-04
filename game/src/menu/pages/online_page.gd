@@ -3,7 +3,6 @@ extends MenuPage
 
 var mode := 0
 var _table: GridContainer
-var _me: GridContainer
 var _status: Label
 var _req := 0                # only the latest request may fill the table
 
@@ -20,24 +19,17 @@ func _ready() -> void:
 	mode = GameRules.mode_from_id(str(Settings.get_value("last_mode")))
 	if not GameRules.mode_id(mode) in Online.MODES:
 		mode = GameRules.Mode.MARATHON
-	_table = _grid()
+	_table = GridContainer.new()
+	_table.columns = 5
+	_table.add_theme_constant_override("h_separation", 34)
+	_table.add_theme_constant_override("v_separation", 2)
 	extra.add_child(_table)
 	var sep := ColorRect.new()
 	sep.color = Color(UIKit.INK_SOFT, 0.3)
 	sep.custom_minimum_size = Vector2(0, 3)
 	extra.add_child(sep)
-	_me = _grid()
-	extra.add_child(_me)
 	_status = UIKit.label("", 2, UIKit.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 	extra.add_child(_status)
-
-
-func _grid() -> GridContainer:
-	var g := GridContainer.new()
-	g.columns = 5
-	g.add_theme_constant_override("h_separation", 34)
-	g.add_theme_constant_override("v_separation", 2)
-	return g
 
 
 func _modes() -> Array:
@@ -126,10 +118,9 @@ func _row(g: GridContainer, rank: String, e: Dictionary, col: Color) -> void:
 
 
 func _fill(data: Dictionary) -> void:
-	for g: GridContainer in [_table, _me]:
-		for c in g.get_children():
-			g.remove_child(c)
-			c.queue_free()
+	for c in _table.get_children():
+		_table.remove_child(c)
+		c.queue_free()
 	var sprint := mode == GameRules.Mode.SPRINT
 	for h: String in ["#", "NAME", "TIME" if sprint else "SCORE", "LINES", "DATE"]:
 		_table.add_child(_cell(h, UIKit.RED))
@@ -148,7 +139,10 @@ func _fill(data: Dictionary) -> void:
 	_status.text = ""
 	var me: Variant = data.get("me")
 	if typeof(me) == TYPE_DICTIONARY:
-		_row(_me, "%d." % int(me.get("rank", 0)), me, UIKit.GREEN)
+		# your own best, under the top 10 in the same columns
+		for k in 5:
+			_table.add_child(_cell(""))
+		_row(_table, "%d." % int(me.get("rank", 0)), me, UIKit.GREEN)
 		if Online.player_name == "":
 			_status.text = tr("Choose a name so your score shows in the top 10.")
 	elif data.has("top"):

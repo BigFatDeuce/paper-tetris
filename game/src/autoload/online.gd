@@ -113,7 +113,16 @@ func flush() -> void:
 ## {error: "network" / "server"}.
 func fetch_board(mode_id: String) -> Dictionary:
 	await flush()
-	return await _request(HTTPClient.METHOD_GET, "/v1/board?mode=%s&player=%s" % [mode_id, player])
+	var url := "/v1/board?mode=%s&player=%s" % [mode_id, player]
+	var data := await _request(HTTPClient.METHOD_GET, url)
+	var me: Variant = data.get("me")
+	# the server lost the name kept on this device: send it again
+	if typeof(me) == TYPE_DICTIONARY and me.get("name") == null and player_name != "":
+		if await set_player_name(player_name) == "taken":
+			player_name = ""
+			save_cfg()
+		data = await _request(HTTPClient.METHOD_GET, url)
+	return data
 
 
 ## "" when the name is saved, else "invalid", "rude", "taken" or "network".
